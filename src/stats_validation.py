@@ -58,14 +58,16 @@ def _method_metrics_for_run(users, interactions, method_scores: dict, top_k=5):
     return pd.DataFrame(rows)
 
 
-def run_multi_seed_evaluation(n_users=120, n_pois=40, n_runs=30, top_k=5, base_seed=0):
+def run_multi_seed_evaluation(n_users=120, n_pois=40, n_runs=30, top_k=5, base_seed=0,
+                              include_topsis=False, imohag_weights=None, **gen_kwargs):
     """Repeats the pipeline for n_runs independent seeds; returns a long DataFrame
     with one row per (run, method) containing every metric."""
     all_rows = []
     for run in range(n_runs):
         seed = base_seed + run
-        users, pois, interactions = generate_simulation_instance(n_users, n_pois, seed)
-        method_scores = all_methods(interactions, users, seed=seed)
+        users, pois, interactions = generate_simulation_instance(n_users, n_pois, seed, **gen_kwargs)
+        method_scores = all_methods(interactions, users, seed=seed,
+                                    include_topsis=include_topsis, imohag_weights=imohag_weights)
         run_df = _method_metrics_for_run(users, interactions, method_scores, top_k=top_k)
         run_df["Run"] = run
         all_rows.append(run_df)
@@ -138,7 +140,7 @@ def wilcoxon_vs_reference(multi_run_df: pd.DataFrame, metrics: list, reference="
     return pd.DataFrame(results)
 
 
-def ablation_study(n_users=120, n_pois=40, n_runs=15, top_k=5, base_seed=0):
+def ablation_study(n_users=120, n_pois=40, n_runs=30, top_k=5, base_seed=0):
     """
     Removes one HASMO objective term at a time (weight -> 0, remaining three
     renormalized proportionally) and reports the resulting performance change,

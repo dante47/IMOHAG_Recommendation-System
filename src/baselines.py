@@ -75,7 +75,7 @@ def content_based_score(interactions: pd.DataFrame, users: pd.DataFrame) -> pd.S
     return pd.Series(scores, index=interactions.index)
 
 
-def topsis_score(interactions: pd.DataFrame) -> pd.Series:
+def topsis_score(interactions: pd.DataFrame, weights=(0.25, 0.25, 0.25, 0.25)) -> pd.Series:
     """
     Classical TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)
     applied per user over the criteria [f_rel_hat, f_sat_hat, revenue, cost] with equal
@@ -89,7 +89,7 @@ def topsis_score(interactions: pd.DataFrame) -> pd.Series:
         norm = np.sqrt((M ** 2).sum(axis=0))
         norm[norm == 0] = 1e-9
         M_norm = M / norm
-        w = np.array([0.25, 0.25, 0.25, 0.25])
+        w = np.array(weights, dtype=float)   # [rel, sat, rev, cost]
         M_w = M_norm * w
         ideal_best = np.array([M_w[:, 0].max(), M_w[:, 1].max(), M_w[:, 2].max(), M_w[:, 3].min()])
         ideal_worst = np.array([M_w[:, 0].min(), M_w[:, 1].min(), M_w[:, 2].min(), M_w[:, 3].max()])
@@ -100,7 +100,8 @@ def topsis_score(interactions: pd.DataFrame) -> pd.Series:
     return pd.Series(scores, index=interactions.index)
 
 
-def all_methods(interactions: pd.DataFrame, users: pd.DataFrame, seed: int = 0) -> dict:
+def all_methods(interactions: pd.DataFrame, users: pd.DataFrame, seed: int = 0,
+                include_topsis: bool = False, imohag_weights: dict = None) -> dict:
     """
     Returns {method_name: score_series} for every method compared in the revised study.
 
@@ -113,12 +114,19 @@ def all_methods(interactions: pd.DataFrame, users: pd.DataFrame, seed: int = 0) 
     system-level baselines. Keep this function's method set in sync with
     Table 5 / Table 6 of the manuscript if that position changes.
     """
-    return {
+    methods = {
         "Random": random_score(interactions, seed=seed),
         "Relevance-Only": relevance_only_score(interactions),
         "Revenue-Driven": revenue_driven_score(interactions),
         "Static-Weighted-Sum": static_weighted_sum_score(interactions),
         "Popularity-Based": popularity_based_score(interactions),
         "Content-Based": content_based_score(interactions, users),
-        "IMOHAG (HASMO)": hasmo_score(interactions),
+        "IMOHAG (HASMO)": hasmo_score(interactions, imohag_weights),
     }
+    if include_topsis:
+        # Round-2 (Reviewer #5, point 6): like-for-like MCDM baselines on identical inputs.
+        # TOPSIS-HASMOw uses HASMO's default weights; TOPSIS-equal uses equal weights (cf. WS).
+        from .hasmo import DEFAULT_WEIGHTS as _W
+        methods["TOPSIS (HASMO weights)"] = topsis_score(interactions, (_W["rel"], _W["sat"], _W["rev"], _W["cost"]))
+        methods["TOPSIS (equal weights)"] = topsis_score(interactions)
+    return methods
