@@ -37,13 +37,13 @@ No personal or sensitive data is included; all user identifiers are fully anonym
 # Overall Installation
 
 
-**Clone the repository
+Clone the repository
 
 $git clone https://github.com/<your-username>/IMOHAG_Recommendation-System-main.git
 
 cd IMOHAG_Recommendation-System-main
 
-**Install dependencies (pip)
+Install dependencies (pip)
 
 $pip install -r requirements.txt
 
@@ -52,7 +52,7 @@ $python run_all.py
 
 
 
-**OR create a conda environment (recommended)
+OR create a conda environment (recommended)
 
 conda create -n imohag python=3.10
 
