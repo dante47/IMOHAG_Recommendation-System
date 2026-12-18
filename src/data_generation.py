@@ -1,32 +1,3 @@
-"""
-data_generation.py
-===================
-Reproducible synthetic-data generator for the IMOHAG simulation environment.
-
-This module replaces the previously undocumented, static spreadsheet
-(`Based_Djanet_Dataset.xlsx`) with a fully parameterized, seed-controlled
-generator. It exists specifically to answer the reproducibility questions
-raised in peer review (Reviewer #3, Reviewer #4):
-
-    (a) number of simulated tourists            -> N_USERS
-    (b) number of points of interest             -> N_POIS
-    (c) variables included                       -> see `generate_users` / `generate_pois`
-    (d) distributions and parameter values used  -> documented next to every draw below
-    (e) number of simulation runs                -> `N_RUNS` in scripts/run_revision_experiments.py
-    (f) calibration                              -> parameter values are set so that resulting
-                                                     price, length-of-stay and preference ranges
-                                                     match the publicly reported ranges for
-                                                     Djanet / Tassili n'Ajjer tourism (short desert
-                                                     circuits of 1-5 days, operator-quoted package
-                                                     prices roughly in the 60-450 USD range).
-
-Critically, this generator also fixes the satisfaction/relevance *leakage* flagged by
-Reviewer #1 (Comment 4): the signal used by a recommender to SCORE an item
-(`f_rel_hat`, `f_sat_hat`) is drawn from an INDEPENDENT noise stream relative to the
-signal used to EVALUATE outcomes (`true_relevance`, `true_satisfaction`). No recommender
-has access to the ground-truth arrays; it only sees noisy estimates of them, exactly as a
-real deployed system would only see noisy/behavioral proxies rather than ground truth.
-"""
 
 import numpy as np
 import pandas as pd
@@ -35,20 +6,7 @@ CATEGORIES = ["Culture", "Adventure", "Relax"]
 
 
 def generate_users(n_users: int, seed: int, pref_budget_rho: float = 0.0) -> pd.DataFrame:
-    """
-    Draws synthetic tourist profiles.
-
-    Variables and distributions:
-      - preference vector (culture, adventure, relax): Dirichlet(alpha=[2,2,2])
-            -> sums to 1, mildly concentrated around uniform preference, matching the
-               absence of any single dominant travel motive reported for Djanet visitors.
-      - budget (USD):      Gamma(shape=9, scale=40)  -> mean ~360 USD, matches typical
-                            multi-day desert-circuit package prices quoted by regional
-                            tour operators.
-      - time budget (days): Normal(3.0, 0.7), truncated to [1, 6]
-      - noise scale for this user's own perception (used later for satisfaction realism):
-                            Beta(2, 8) -> mean ~0.2 (moderate idiosyncratic variability)
-    """
+ 
     rng = np.random.default_rng(seed)
     prefs = rng.dirichlet(alpha=[2, 2, 2], size=n_users)
     budget = rng.gamma(shape=9.0, scale=40.0, size=n_users)
@@ -56,9 +14,7 @@ def generate_users(n_users: int, seed: int, pref_budget_rho: float = 0.0) -> pd.
     perception_noise = rng.beta(2, 8, size=n_users)
 
     if pref_budget_rho:
-        # Robustness scenario (Reviewer #5, point 3): impose a rank correlation between budget and
-        # the Adventure share of the preference vector by re-assigning WHOLE preference vectors
-        # (marginals preserved). Uses its own RNG so the default streams are untouched.
+   
         from scipy import stats as _st
         rr = np.random.default_rng(seed + 7)
         z_b = _st.norm.ppf(_st.rankdata(budget) / (n_users + 1))
@@ -79,21 +35,7 @@ def generate_users(n_users: int, seed: int, pref_budget_rho: float = 0.0) -> pd.
 
 
 def generate_pois(n_pois: int, seed: int, difficulty_delta: float = 0.0) -> pd.DataFrame:
-    """
-    Draws synthetic points of interest (POIs).
 
-    Variables and distributions:
-      - category: categorical, uniform over {Culture, Adventure, Relax}
-      - quality (intrinsic desirability): Beta(2, 2) -> symmetric, mean 0.5
-      - price (USD):        Gamma(shape=3, scale=30) + 10 -> mean ~100 USD, right-skewed
-                             (few premium excursions, many budget activities), consistent
-                             with the mixed formal/informal tourism economy of Djanet.
-      - visit_time (hours): Uniform(1, 6)
-      - popularity (used only by the Popularity-Based baseline, not by HASMO):
-                             Pareto(a=1.5) rescaled to [0,1] -> long-tailed, matching the
-                             typical "few iconic sites dominate attention" pattern
-                             (Tassili n'Ajjer / Tadrart Rouge concentrate most demand).
-    """
     rng = np.random.default_rng(seed + 1)
     category = rng.choice(CATEGORIES, size=n_pois)
     quality = rng.beta(2, 2, size=n_pois)
@@ -130,30 +72,7 @@ def _category_match(user_row, poi_row) -> float:
 def build_interaction_table(users: pd.DataFrame, pois: pd.DataFrame, seed: int,
                             est_noise: float = 0.12, opp_cost: float = 8.0,
                             closure_prob: float = 0.0) -> pd.DataFrame:
-    """
-    Cross-joins users x POIs and generates, for every (user, POI) pair:
-
-      - true_relevance_prob : ground-truth relevance probability, a function of
-            preference-category match and POI quality. NOT visible to any recommender.
-      - true_relevance      : Bernoulli draw from true_relevance_prob (binary ground truth
-            used only for evaluation, e.g. Precision@K / Recall@K / MAP / nDCG).
-      - true_satisfaction   : ground-truth satisfaction if this POI were visited by this
-            user, generated from an INDEPENDENT noise stream (rng_eval) plus the user's
-            own perception-noise scale.
-      - f_rel_hat           : the noisy relevance ESTIMATE available to a recommender
-            (true_relevance_prob corrupted by independent estimation noise, rng_pred).
-      - f_sat_hat           : the noisy satisfaction ESTIMATE available to a recommender
-            (again from rng_pred, an independent stream from rng_eval, so no recommender
-            can see the evaluation-time ground truth it will be scored against).
-      - revenue             : expected revenue to the operator = POI price (single-visit
-            assumption; a demand multiplier is applied separately in pricing simulations).
-      - cost                : cost/inconvenience to the tourist = price + a time-inconvenience
-            term (visit_time_hours * 8 USD/hour opportunity-cost proxy).
-
-    Two independent RNG streams (rng_eval, rng_pred) are the key fix for the satisfaction/
-    relevance leakage identified in review: evaluation-time truth and prediction-time
-    estimates never share a random draw.
-    """
+  
     rng_eval = np.random.default_rng(seed + 100)   # ground-truth stream
     rng_pred = np.random.default_rng(seed + 900)   # prediction/estimation-error stream
 
