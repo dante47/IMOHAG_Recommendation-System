@@ -1,18 +1,4 @@
-"""
-round2_utils.py
-===============
-Fast, vectorised re-implementation of the repository's evaluation path, used ONLY for the
-Round-2 experiments that need many evaluations (weight grid search, scenario sweeps).
 
-It replicates, exactly:
-  * hasmo_score()              (src/hasmo.py)  -- min-max normalisation of revenue and cost
-  * greedy_topk_selection()    (src/hasmo.py)  -- Algorithm 1: budget on PRICE, time on visit hours
-  * Precision@5 / nDCG@5       (src/evaluate.py) -- computed on the UNCONSTRAINED ranking
-  * mean satisfaction / revenue (src/stats_validation.py) -- pooled over the constrained selection
-
-Equality with the slow reference path is checked in scripts/run_round2_experiments.py
-(`--validate`) before any result is reported.
-"""
 import numpy as np
 
 K = 5
