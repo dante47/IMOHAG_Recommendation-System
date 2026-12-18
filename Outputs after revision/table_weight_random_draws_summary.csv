@@ -1,0 +1,17 @@
+,value
+n_draws,250.0
+RO_P5,0.6033333333333334
+share_feasible_P5_floor,0.388
+P5_median,0.5616388888888888
+P5_q25,0.5309305555555557
+P5_q75,0.5876666666666667
+Sat_median,0.7334835396661255
+Sat_q25,0.6689258001007534
+Sat_q75,0.7724667706896257
+Rev_median,82.03973269607323
+Rev_q25,66.46030549353709
+Rev_q75,114.70106098085668
+default_pctile_P5,79.2
+default_pctile_Sat,77.2
+default_pctile_Rev,63.2
+share_draws_with_Sat_above_default_and_feasible,0.116

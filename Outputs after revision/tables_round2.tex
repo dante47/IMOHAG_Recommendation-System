@@ -1,0 +1,117 @@
+% ===================== TABLE 6 (replace the existing table) =====================
+\begin{table}[t]
+\centering
+\caption{Performance comparison of recommendation methods (mean $\pm$ std over 30 independent simulation runs, seeds 0--29). RR: Random; RO: Relevance-Only; RD: Revenue-Driven; WS: Static Weighted-Sum (equal weights 0.25, including the cost term); PB: Popularity-Based; CB: Content-Based; TOPSIS-E/-H: TOPSIS on the same four criteria with equal weights / with IMOHAG's weights. Revenue is the mean price of the recommended items (a simulation-internal proxy).}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Precision@5 & nDCG@5 & Satisfaction & Revenue (USD) \\
+\midrule
+RR & $0.421\pm0.024$ & $0.422\pm0.023$ & $0.462\pm0.027$ & $84.0\pm5.0$ \\
+RO & $0.603\pm0.031$ & $0.614\pm0.033$ & $0.630\pm0.025$ & $83.7\pm8.4$ \\
+RD & $0.426\pm0.054$ & $0.426\pm0.061$ & $0.466\pm0.070$ & $173.6\pm13.9$ \\
+WS & $0.593\pm0.031$ & $0.604\pm0.032$ & $0.774\pm0.019$ & $85.0\pm10.8$ \\
+PB & $0.439\pm0.048$ & $0.444\pm0.049$ & $0.488\pm0.052$ & $83.5\pm14.0$ \\
+CB & $0.525\pm0.033$ & $0.521\pm0.034$ & $0.518\pm0.039$ & $83.5\pm5.8$ \\
+TOPSIS-E & $0.584\pm0.034$ & $0.594\pm0.036$ & $0.766\pm0.019$ & $101.3\pm7.7$ \\
+TOPSIS-H & $0.589\pm0.036$ & $0.598\pm0.037$ & $0.768\pm0.018$ & $101.0\pm9.7$ \\
+IMOHAG & $0.592\pm0.031$ & $0.604\pm0.033$ & $0.776\pm0.018$ & $94.5\pm12.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===================== TABLE 7 (replace the existing table; NEW: Revenue column, TOPSIS rows) =====================
+\begin{table*}[t]
+\centering
+\caption{Paired Wilcoxon signed-rank significance and matched-pairs rank-biserial effect size ($r$; positive = IMOHAG higher) of IMOHAG vs.\ each baseline (matched by run, $N=30$). *** $p<0.001$, ** $p<0.01$, * $p<0.05$, n.s.\ = not significant. For revenue, $r=-1.00$ against RD and negative values against TOPSIS mean that the baseline attains higher revenue.}
+\label{tab:wilcoxon}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Comparison & Precision@5 & MAP & nDCG@5 & Satisfaction & Revenue \\
+\midrule
+IMOHAG vs RR & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=0.95$ \\
+IMOHAG vs RO & {*}{*} $r=-0.67$ & {*}{*} $r=-0.64$ & {*} $r=-0.47$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ \\
+IMOHAG vs RD & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=-1.00$ \\
+IMOHAG vs WS & n.s. $r=-0.06$ & n.s. $r=-0.27$ & n.s. $r=0.01$ & {*}{*} $r=0.53$ & {*}{*}{*} $r=1.00$ \\
+IMOHAG vs PB & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=0.73$ \\
+IMOHAG vs CB & {*}{*}{*} $r=0.996$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=0.996$ & {*}{*}{*} $r=1.00$ & {*}{*}{*} $r=0.81$ \\
+IMOHAG vs TOPSIS-E & {*}{*} $r=0.63$ & {*}{*} $r=0.63$ & {*}{*}{*} $r=0.70$ & {*}{*}{*} $r=0.92$ & {*}{*}{*} $r=-0.79$ \\
+IMOHAG vs TOPSIS-H & n.s. $r=0.32$ & n.s. $r=0.28$ & {*}{*} $r=0.61$ & {*}{*}{*} $r=0.96$ & {*}{*}{*} $r=-0.95$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===================== NEW TABLE: weight configurations (Reviewer #5, point 4) =====================
+\begin{table*}[t]
+\centering
+\caption{Performance on the 30 evaluation seeds (0--29) for weight configurations $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ that were chosen independently of those seeds, plus two reference rows. The Precision@5 floor of the tuning criterion is 0.573 on these seeds (95\% of the Relevance-Only value, 0.603). The last block summarises 250 random draws from the weight simplex.}
+\label{tab:weights}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Configuration & $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ & Precision@5 & Satisfaction & Revenue (USD) \\
+\midrule
+Equal weights (= Static Weighted-Sum) & (0.25, 0.25, 0.25, 0.25) & 0.593 & 0.774 & 85.0 \\
+Default (published) & (0.35, 0.35, 0.20, 0.10) & 0.592 & 0.776 & 94.5 \\
+Tuned on tuning seeds 1000--1029 & (0.20, 0.80, 0.00, 0.00) & 0.570 & 0.793 & 83.7 \\
+Evaluation-seed optimum (post hoc, upper bound only) & (0.25, 0.65, 0.10, 0.00) & 0.574 & 0.793 & 91.4 \\
+Relevance-heavy & (0.60, 0.20, 0.10, 0.10) & 0.611 & 0.724 & 84.3 \\
+Satisfaction-heavy & (0.20, 0.60, 0.10, 0.10) & 0.574 & 0.792 & 83.8 \\
+Revenue-heavy & (0.20, 0.20, 0.50, 0.10) & 0.515 & 0.694 & 144.9 \\
+Cost-heavy & (0.20, 0.20, 0.10, 0.50) & 0.554 & 0.704 & 54.4 \\
+\midrule
+\multicolumn{2}{@{}l}{250 random simplex draws: median [IQR]} & 0.562 [0.531, 0.588] & 0.733 [0.669, 0.772] & 82.0 [66.5, 114.7] \\
+\multicolumn{2}{@{}l}{Percentile of the default among the draws} & 79 & 77 & 63 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===================== NEW TABLE: robustness (Reviewer #5, point 3) =====================
+\begin{table*}[t]
+\centering
+\caption{Robustness of the comparison to simulator assumptions (30 seeds per scenario, frozen default weights; one factor varied at a time except the combined closure and site-difficulty row). Left: IMOHAG means. Right: mean paired difference IMOHAG minus Static Weighted-Sum with the Wilcoxon $p$-value in parentheses. ``Highest satisfaction'': IMOHAG has the highest mean satisfaction among Random, RO, RD, WS, PB and both TOPSIS variants (CB was not re-evaluated in the sweep).}
+\label{tab:robust}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Scenario & P@5 & Sat. & Rev. & $\Delta$Sat (p) & $\Delta$Rev (p) & $\Delta$P@5 (p) & Highest sat. \\
+\midrule
+Baseline (manuscript) & 0.592 & 0.776 & 94.5 & $+0.0026$ (0.010) & $+9.5$ ($<$0.001) & $-0.0008$ (0.758) & yes \\
+Opportunity cost 0 USD/h & 0.594 & 0.777 & 94.2 & $+0.0001$ (0.952) & $+10.2$ ($<$0.001) & $-0.0041$ (0.077) & yes \\
+Opportunity cost 4 USD/h & 0.594 & 0.777 & 94.3 & $+0.0012$ (0.299) & $+10.3$ ($<$0.001) & $-0.0034$ (0.118) & yes \\
+Opportunity cost 12 USD/h & 0.593 & 0.776 & 94.8 & $+0.0049$ ($<$0.001) & $+8.7$ ($<$0.001) & $+0.0020$ (0.405) & yes \\
+Opportunity cost 16 USD/h & 0.592 & 0.776 & 95.4 & $+0.0077$ ($<$0.001) & $+7.7$ ($<$0.001) & $+0.0031$ (0.133) & yes \\
+Budget-preference $\rho$ = 0.3 & 0.586 & 0.775 & 94.5 & $+0.0025$ (0.003) & $+9.5$ ($<$0.001) & $-0.0033$ (0.130) & yes \\
+Budget-preference $\rho$ = 0.6 & 0.585 & 0.776 & 94.5 & $+0.0016$ (0.052) & $+9.6$ ($<$0.001) & $-0.0011$ (0.750) & yes \\
+Seasonal closure 10\% & 0.584 & 0.768 & 94.4 & $+0.0028$ ($<$0.001) & $+9.3$ ($<$0.001) & $-0.0041$ (0.057) & yes \\
+Seasonal closure 25\% & 0.572 & 0.755 & 94.1 & $+0.0039$ ($<$0.001) & $+8.6$ ($<$0.001) & $-0.0046$ (0.045) & yes \\
+Closure 10\% + site difficulty ($\delta$=0.5) & 0.585 & 0.768 & 95.3 & $+0.0051$ ($<$0.001) & $+8.9$ ($<$0.001) & $-0.0023$ (0.269) & yes \\
+Estimation noise $\sigma$ = 0.05 & 0.609 & 0.807 & 95.5 & $+0.0044$ ($<$0.001) & $+10.3$ ($<$0.001) & $+0.0009$ (0.564) & yes \\
+Estimation noise $\sigma$ = 0.25 & 0.554 & 0.705 & 92.5 & $+0.0025$ (0.036) & $+7.6$ ($<$0.001) & $-0.0023$ (0.115) & yes \\
+Estimation noise $\sigma$ = 0.40 & 0.517 & 0.642 & 91.8 & $+0.0013$ (0.253) & $+6.9$ ($<$0.001) & $+0.0011$ (0.572) & yes \\
+Size $m=60$, $n=20$ & 0.542 & 0.705 & 96.6 & $+0.0059$ ($<$0.001) & $+8.7$ ($<$0.001) & $-0.0008$ (0.561) & yes \\
+Size $m=240$, $n=80$ & 0.611 & 0.809 & 94.7 & $+0.0002$ (0.477) & $+9.9$ ($<$0.001) & $-0.0031$ (0.018) & yes \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===================== OPTIONAL TABLE: ablation numbers (N = 30) =====================
+\begin{table}[t]
+\centering
+\caption{Ablation (mean over 30 runs, seeds 0--29): each term of Eq.~(6) set to zero in turn, remaining weights renormalised proportionally.}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Configuration & Relevance & Satisfaction & Revenue & Cost \\
+\midrule
+Full HASMO & 0.588 & 0.776 & 94.5 & 122.7 \\
+No Relevance term & 0.543 & 0.788 & 102.1 & 129.6 \\
+No Satisfaction term & 0.587 & 0.628 & 105.1 & 132.7 \\
+No Revenue term & 0.583 & 0.770 & 75.4 & 103.9 \\
+No Cost term & 0.585 & 0.771 & 105.1 & 133.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
