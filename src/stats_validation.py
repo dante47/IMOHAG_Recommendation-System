@@ -1,22 +1,3 @@
-"""
-stats_validation.py
-====================
-Statistical validation utilities added in direct response to peer review
-(Reviewer #1 Comment 3; Reviewer #3 Comment 7; Reviewer #4 Comment 6), which
-flagged the absence of significance testing, confidence intervals, variance
-analysis, and ablation studies in the original submission.
-
-Provides:
-    - run_multi_seed_evaluation(): repeats the full pipeline (generate -> score ->
-      select -> evaluate) over many independent seeds and returns per-run metrics
-      for every method.
-    - summarize_with_ci(): mean, std, and 95% bootstrap confidence interval per
-      method/metric.
-    - wilcoxon_vs_reference(): paired Wilcoxon signed-rank test of HASMO against
-      every baseline, per metric, with a star-coded significance table.
-    - ablation_study(): removes one HASMO objective term at a time (renormalizing
-      the remaining weights) and reports the resulting performance drop.
-"""
 
 import numpy as np
 import pandas as pd
