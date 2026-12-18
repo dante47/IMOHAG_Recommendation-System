@@ -1,23 +1,3 @@
-"""
-run_round2_experiments.py
-=========================
-Round-2 experiments for IMOHAG (ESWA-D-26-01864, Reviewers #4 and #5).
-
-Run from the repository root:   python scripts/run_round2_experiments.py --stage <name>
-
-Stages (each caches its result in "Outputs round 2/"):
-  validate    fast evaluator == repository reference path (must print max diff ~ 0)
-  tune_eval   weight grid on the EVALUATION seeds 0-29   (diagnostic only: shows what the
-              Section 5.2.1 criterion selects if it were run on the reporting data)
-  tune_tune   weight grid on the disjoint TUNING seeds 1000-1029 (the valid protocol)
-  main        Tables 6-7 with TOPSIS added and a Revenue column (reference path, seeds 0-29)
-  configs     performance for independently chosen weight configurations (evaluation seeds)
-  scenarios   robustness of the frozen default weights to simulator assumptions
-  ablation    ablation study with N = 30 runs
-  all         everything above, in order
-
-Seeds: EVAL = 0..29 (Tables 6-7), TUNE = 1000..1029 (never used for any reported number).
-"""
 import argparse, itertools, os, sys, time
 import numpy as np
 import pandas as pd
