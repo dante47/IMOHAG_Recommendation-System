@@ -10,8 +10,7 @@ from .evaluate import compute_map_ndcg, precision_recall_per_user
 
 
 def _method_metrics_for_run(users, interactions, method_scores: dict, top_k=5):
-    """Computes ranking metrics (Precision@5, MAP, nDCG@5) and outcome metrics
-    (mean achieved satisfaction, mean revenue) for every method on one simulated instance."""
+
     rows = []
     for name, scores in method_scores.items():
         ranked = interactions.assign(Predicted_Score=scores)
@@ -41,8 +40,7 @@ def _method_metrics_for_run(users, interactions, method_scores: dict, top_k=5):
 
 def run_multi_seed_evaluation(n_users=120, n_pois=40, n_runs=30, top_k=5, base_seed=0,
                               include_topsis=False, imohag_weights=None, **gen_kwargs):
-    """Repeats the pipeline for n_runs independent seeds; returns a long DataFrame
-    with one row per (run, method) containing every metric."""
+
     all_rows = []
     for run in range(n_runs):
         seed = base_seed + run
@@ -83,8 +81,7 @@ def summarize_with_ci(multi_run_df: pd.DataFrame, metrics: list) -> pd.DataFrame
 
 
 def wilcoxon_vs_reference(multi_run_df: pd.DataFrame, metrics: list, reference="IMOHAG (HASMO)"):
-    """Paired Wilcoxon signed-rank test of the reference method against every other
-    method, matched by Run, for each metric. Returns p-values and significance stars."""
+
     results = []
     ref = multi_run_df[multi_run_df["Method"] == reference].set_index("Run")
     for method in multi_run_df["Method"].unique():
@@ -122,11 +119,7 @@ def wilcoxon_vs_reference(multi_run_df: pd.DataFrame, metrics: list, reference="
 
 
 def ablation_study(n_users=120, n_pois=40, n_runs=30, top_k=5, base_seed=0):
-    """
-    Removes one HASMO objective term at a time (weight -> 0, remaining three
-    renormalized proportionally) and reports the resulting performance change,
-    averaged over n_runs seeds, directly addressing Reviewer #4 Comment 6.
-    """
+
     configs = {
         "Full HASMO": DEFAULT_WEIGHTS,
         "No Relevance term": {"rel": 0.0, "sat": 0.35 / 0.65, "rev": 0.20 / 0.65, "cost": 0.10 / 0.65},
