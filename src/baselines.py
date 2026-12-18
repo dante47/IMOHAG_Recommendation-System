@@ -1,30 +1,4 @@
-"""
-baselines.py
-============
-Baseline scoring methods compared against HASMO.
 
-Original internal baselines (already present in the manuscript):
-    - Random
-    - Relevance-Only
-    - Revenue-Driven
-    - Static-Weighted-Sum (equal weights, no tuning/sensitivity analysis)
-
-New baselines added in direct response to peer review (Reviewer #1 Comment 2;
-Reviewer #3 Comment 5; Reviewer #4 Comment 4), which asked for comparison against
-established recommendation and multi-criteria decision-making approaches rather
-than internally designed baselines only:
-    - Popularity-Based ranking       (classical, non-personalized recommender baseline)
-    - Content-Based filtering        (cosine similarity between user preference vector
-                                       and POI category vector; a personalized baseline
-                                       that does not require a dense interaction matrix,
-                                       and is therefore fair to compare in this sparse-data
-                                       setting -- unlike collaborative filtering / matrix
-                                       factorization, whose cold-start failure under near-zero
-                                       interaction density is already well documented and is
-                                       not re-implemented here; see README / rebuttal letter)
-    - TOPSIS                         (classical multi-criteria decision-making baseline,
-                                       applied over the same four criteria used by HASMO)
-"""
 
 import numpy as np
 import pandas as pd
@@ -102,18 +76,7 @@ def topsis_score(interactions: pd.DataFrame, weights=(0.25, 0.25, 0.25, 0.25)) -
 
 def all_methods(interactions: pd.DataFrame, users: pd.DataFrame, seed: int = 0,
                 include_topsis: bool = False, imohag_weights: dict = None) -> dict:
-    """
-    Returns {method_name: score_series} for every method compared in the revised study.
-
-    NOTE: `topsis_score` remains available in this module as a utility, but is
-    intentionally NOT included in the reported comparison below. The manuscript's
-    final response to reviewers (Response to Reviewer #4, Comment 4) commits to
-    discussing AHP/TOPSIS/PROMETHEE in the Related Work section only, since IMOHAG
-    is a system-level decision-support architecture rather than a pure ranking
-    method and classical MCDM techniques are judged not to be directly comparable
-    system-level baselines. Keep this function's method set in sync with
-    Table 5 / Table 6 of the manuscript if that position changes.
-    """
+   
     methods = {
         "Random": random_score(interactions, seed=seed),
         "Relevance-Only": relevance_only_score(interactions),
@@ -124,8 +87,7 @@ def all_methods(interactions: pd.DataFrame, users: pd.DataFrame, seed: int = 0,
         "IMOHAG (HASMO)": hasmo_score(interactions, imohag_weights),
     }
     if include_topsis:
-        # Round-2 (Reviewer #5, point 6): like-for-like MCDM baselines on identical inputs.
-        # TOPSIS-HASMOw uses HASMO's default weights; TOPSIS-equal uses equal weights (cf. WS).
+     
         from .hasmo import DEFAULT_WEIGHTS as _W
         methods["TOPSIS (HASMO weights)"] = topsis_score(interactions, (_W["rel"], _W["sat"], _W["rev"], _W["cost"]))
         methods["TOPSIS (equal weights)"] = topsis_score(interactions)
