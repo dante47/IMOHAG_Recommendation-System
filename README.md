@@ -39,7 +39,7 @@ No personal or sensitive data is included; all user identifiers are fully anonym
 
 Clone the repository
 
-$git clone https://github.com/<your-username>/IMOHAG_Recommendation-System-main.git
+$ git clone https://github.com/dante47/IMOHAG_Recommendation-System.git
 
 cd IMOHAG_Recommendation-System-main
 
