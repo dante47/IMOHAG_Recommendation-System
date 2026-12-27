@@ -1,4 +1,4 @@
-"""Reproduce the real-dataset evaluation from the same data as the paper.
+"""Reproduce the real-dataset evaluation from the public ratings file.
 
 The Delic et al. (2018) ratings file is not redistributed here (no licence file
 is published with it). This script downloads it on first run, or uses a local
