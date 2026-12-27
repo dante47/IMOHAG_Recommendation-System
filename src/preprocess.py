@@ -26,7 +26,7 @@ def prepare_recall_dataset(df):
         # fallback (should never happen in your dataset)
         df['Predicted_Score'] = np.random.rand(len(df))
 
-    # Ground-truth relevance must be int (0/1)
+    # True relevance must be int (0/1)
     if 'True_Relevance' in df.columns:
         df['True_Relevance'] = df['True_Relevance'].astype(int)
     else:
