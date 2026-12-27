@@ -7,7 +7,7 @@ evaluation seeds (0-29), using the same stable score ordering as Instance.evalua
 
 Writes:
   Outputs/sim_table_weight_sensitivity_30seeds.csv
-  Outputs/fig3a_weight_sensitivity.png
+  fig3a_weight_sensitivity.png in the Outputs folder
 """
 import os
 import sys

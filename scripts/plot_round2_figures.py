@@ -1,4 +1,4 @@
-"""Regenerates Figure 7 (ablation study) with N = 30 runs from Outputs/table_ablation_summary_N30.csv."""
+"""Regenerates Figure 7 (ablation study) with N = 30 runs from the ablation table."""
 import os, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
