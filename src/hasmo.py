@@ -5,7 +5,7 @@ Implements the HASMO scoring function (manuscript Eq. 6), the constrained
 top-K selection procedure (manuscript Algorithm 1), a weight-sensitivity sweep,
 and a compact NSGA-II used purely as a Pareto-front reference point.
 
-Terminology note (Reviewer #1 Comment 2 / Reviewer #4 Comment 3):
+Terminology note: this module follows the manuscript's own terminology.
 HASMO is a *weighted-scalarization* decision procedure, not a general-purpose
 multi-objective optimizer. It is described and implemented as such here. The
 NSGA-II routine below is provided only as a theoretical reference point against
@@ -32,8 +32,8 @@ def hasmo_score(interactions: pd.DataFrame, weights: dict = None) -> pd.Series:
                   - lambda4 * cost_norm
 
     Revenue and cost are min-max normalized per call so that weights are comparable
-    regardless of the raw USD scale (documented explicitly, addressing Reviewer #3's
-    request to clarify how the scalarization combines heterogeneous units).
+    regardless of the raw USD scale (this is documented in the README, under
+    "Normalization").
     """
     w = weights or DEFAULT_WEIGHTS
     rev_norm = _normalize01(interactions["revenue"].values)
@@ -55,8 +55,7 @@ def greedy_topk_selection(interactions: pd.DataFrame, users: pd.DataFrame, score
     selections. Returns a long-format DataFrame of selected (User_ID, POI_ID) rows.
 
     Complexity: O(m * n) to compute scores for all user-POI pairs (already materialized in
-    `interactions`), plus O(n log n) sorting per user -> O(m * n log n) overall, as noted
-    in response to Reviewer #1's request for a complexity discussion.
+    `interactions`), plus O(n log n) sorting per user -> O(m * n log n) overall, as reported in the manuscript's complexity discussion.
     """
     budgets = users.set_index("User_ID")["Budget_USD"]
     time_budgets = users.set_index("User_ID")["Time_Budget_Days"] * 8.0  # hours available
@@ -85,8 +84,8 @@ def weight_sensitivity_sweep(users, interactions, sat_weight_grid=np.linspace(0.
     evaluated. Returns a tidy DataFrame with one row per grid point, reporting the mean
     achieved relevance, satisfaction, revenue, and cost of the selected items.
 
-    This directly answers the sensitivity-analysis request from Reviewer #1 (Comment 2),
-    Reviewer #3 (Comment 2), and Reviewer #4 (Comment 3).
+    This directly answers the sensitivity-analysis request reported in the
+    reviewer-response document for this work.
     """
     rows = []
     for lam_sat in sat_weight_grid:
@@ -153,7 +152,7 @@ def run_mini_nsga2(users, interactions, pop_size=30, generations=15, seed=0, top
     A deliberately compact NSGA-II-style search over the simplex of weight vectors
     (lambda1..lambda4, renormalized to sum to 1 after mutation). Not a production-grade
     implementation -- intended purely as a theoretical Pareto-front reference point
-    contextualizing the scalarized HASMO solution, per Reviewer #1's request for
+    contextualizing the scalarized HASMO solution, as requested in the manuscript's
     Pareto-based analysis as an alternative/complement to weighted scalarization.
     """
     rng = np.random.default_rng(seed)

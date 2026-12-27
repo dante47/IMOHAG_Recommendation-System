@@ -15,8 +15,8 @@ def sentiment_accuracy(user_info_df):
     spreadsheet pipeline). This function derives the "predicted" sentiment
     label directly and deterministically from the same Satisfaction_0_1 value
     used to define the ground-truth label, which trivially inflates accuracy
-    close to 100% -- the same leakage pattern flagged by Reviewer #1 (Comment 4)
-    for the satisfaction metric. Use `simulate_sentiment_pipeline` for the
+    close to 100% -- the same leakage pattern described in the manuscript's
+    satisfaction-metric discussion. Use `simulate_sentiment_pipeline` for the
     revised, leakage-free simulation described in the response to reviewers.
     """
     df = user_info_df.copy()

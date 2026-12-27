@@ -63,7 +63,7 @@ Comparison & Precision@5 & MAP & nDCG@5 & Satisfaction & Revenue \\
 # ---------------- Table: weight configurations
 c = r("table_weight_configs.csv"); d = r("table_weight_random_draws_summary.csv").set_index("Unnamed: 0")["value"]
 rows = [f"{x.Configuration.replace('1000-1029', '1000--1029')} & ({x.w_rel:.2f}, {x.w_sat:.2f}, {x.w_rev:.2f}, {x.w_cost:.2f}) & {x['Precision@5']:.3f} & {x.Satisfaction:.3f} & {x.Revenue:.1f} \\\\" for _, x in c.iterrows()]
-out.append(r"""% ===================== NEW TABLE: weight configurations (Reviewer #5, point 4) =====================
+out.append(r"""% ===================== NEW TABLE: weight configurations (round 2, point 4) =====================
 \begin{table*}[t]
 \centering
 \caption{Performance on the 30 evaluation seeds (0--29) for weight configurations $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ that were chosen independently of those seeds, plus two reference rows. The Precision@5 floor of the tuning criterion is 0.573 on these seeds (95\% of the Relevance-Only value, 0.603). The last block summarises 250 random draws from the weight simplex.}
@@ -94,7 +94,7 @@ for _, x in p.iterrows():
     rows.append(f"{sc} & {im.loc[x.Scenario,'Precision@5']:.3f} & {im.loc[x.Scenario,'Mean_Satisfaction']:.3f} & {im.loc[x.Scenario,'Mean_Revenue']:.1f} "
                 f"& ${x.vsWS_Sat_diff:+.4f}$ ({pv(x.vsWS_Sat_p)}) & ${x.vsWS_Rev_diff:+.1f}$ ({pv(x.vsWS_Rev_p)}) & ${x.vsWS_P5_diff:+.4f}$ ({pv(x.vsWS_P5_p)}) "
                 f"& {'yes' if x.IMOHAG_highest_satisfaction else 'no'} \\\\")
-out.append(r"""% ===================== NEW TABLE: robustness (Reviewer #5, point 3) =====================
+out.append(r"""% ===================== NEW TABLE: robustness (round 2, point 3) =====================
 \begin{table*}[t]
 \centering
 \caption{Robustness of the comparison to simulator assumptions (30 seeds per scenario, frozen default weights; one factor varied at a time except the combined closure and site-difficulty row). Left: IMOHAG means. Right: mean paired difference IMOHAG minus Static Weighted-Sum with the Wilcoxon $p$-value in parentheses. ``Highest satisfaction'': IMOHAG has the highest mean satisfaction among Random, RO, RD, WS, PB and both TOPSIS variants (CB was not re-evaluated in the sweep).}
