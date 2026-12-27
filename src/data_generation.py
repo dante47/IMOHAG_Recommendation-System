@@ -73,7 +73,7 @@ def build_interaction_table(users: pd.DataFrame, pois: pd.DataFrame, seed: int,
                             est_noise: float = 0.12, opp_cost: float = 8.0,
                             closure_prob: float = 0.0) -> pd.DataFrame:
   
-    rng_eval = np.random.default_rng(seed + 100)   # ground-truth stream
+    rng_eval = np.random.default_rng(seed + 100)   # ground truth stream
     rng_pred = np.random.default_rng(seed + 900)   # prediction/estimation-error stream
 
     rows = []

@@ -14,7 +14,7 @@ def sentiment_accuracy(user_info_df):
     DEPRECATED (kept only for backward compatibility with the legacy static
     spreadsheet pipeline). This function derives the "predicted" sentiment
     label directly and deterministically from the same Satisfaction_0_1 value
-    used to define the ground-truth label, which trivially inflates accuracy
+    used to define the true label, which makes the reported accuracy too high
     close to 100% -- the same leakage pattern described in the manuscript's
     satisfaction-metric discussion. Use `simulate_sentiment_pipeline` for the
     revised, leakage-free simulation pipeline.
@@ -28,7 +28,7 @@ def sentiment_accuracy(user_info_df):
 
 
 def true_sentiment_label(true_satisfaction: float) -> str:
-    """Ground-truth sentiment implied by the (independently generated) true satisfaction."""
+    """Ground truth sentiment implied by the (independently generated) true satisfaction."""
     if true_satisfaction >= 0.66:
         return 'positive'
     elif true_satisfaction <= 0.33:
