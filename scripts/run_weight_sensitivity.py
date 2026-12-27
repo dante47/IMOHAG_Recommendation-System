@@ -6,8 +6,8 @@ satisfaction and mean revenue of the selected items are averaged over the 30
 evaluation seeds 0 to 29, using the same stable score ordering as Instance.evaluate.
 
 Writes:
-  Outputs/sim_table_weight_sensitivity_30seeds.csv
-  fig3a_weight_sensitivity.png in the Outputs folder
+  sim_table_weight_sensitivity_30seeds.csv
+  fig3a_weight_sensitivity.png
 """
 import os
 import sys
