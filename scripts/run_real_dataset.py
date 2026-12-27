@@ -1,4 +1,4 @@
-"""Reproduce the real-dataset evaluation (Section 6.8 and Table 14).
+"""Reproduce the real-dataset evaluation in the section on applications, Table 14.
 
 The Delic et al. (2018) ratings file is not redistributed here (no licence file
 is published with it). This script downloads it on first run, or uses a local
