@@ -1,19 +1,3 @@
-"""Reproduce the real-dataset evaluation (Section 6.8 / Table 14).
-
-The Delic et al. (2018) ratings file is not redistributed here (no licence file
-is published with it). This script downloads it on first run, or uses a local
-copy pointed to by --csv / REALDATA_CSV.
-
-Reproducible seeds (documented):
-  users  : generate_users(282, 42)
-  items  : generate_pois(10, 940830)
-  noise  : numpy default_rng(942), std 0.12 on the satisfaction estimate
-  weights: IMOHAG/TOPSIS (HASMO) = [0.35, 0.35, 0.20, 0.10];
-           Static Weighted-Sum / TOPSIS (equal) = [0.25, 0.25, 0.25, 0.25]
-
-Writes:
-  Outputs/sim_table_real_dataset.csv
-"""
 import argparse
 import os
 import sys
