@@ -6,8 +6,8 @@ satisfaction and mean revenue of the selected items are averaged over the 30
 evaluation seeds (0-29), using the same stable score ordering as Instance.evaluate.
 
 Writes:
-  Outputs after revision/table_weight_sensitivity_30seeds.csv
-  Outputs after revision/fig3a_weight_sensitivity.png
+  Outputs/sim_table_weight_sensitivity_30seeds.csv
+  Outputs/fig3a_weight_sensitivity.png
 """
 import os
 import sys
@@ -21,7 +21,7 @@ from src.round2_utils import Instance, K
 
 SEEDS = list(range(30))                 # evaluation seeds (0-29)
 LAMBDAS = np.round(np.linspace(0.0, 1.0, 11), 1)
-OUT = os.path.join(ROOT, "Outputs after revision")
+OUT = os.path.join(ROOT, "Outputs")
 
 
 def selection_metrics(inst, w):

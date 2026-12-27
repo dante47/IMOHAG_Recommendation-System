@@ -12,7 +12,7 @@ Reproducible seeds (documented):
            Static Weighted-Sum / TOPSIS (equal) = [0.25, 0.25, 0.25, 0.25]
 
 Writes:
-  Outputs after revision/table_real_dataset.csv
+  Outputs/sim_table_real_dataset.csv
 """
 import argparse
 import os
@@ -31,7 +31,7 @@ RATINGS_URL = (
     "https://raw.githubusercontent.com/amradelic/Group-decision-making-dataset/"
     "main/ratings.csv"
 )
-OUT = os.path.join(ROOT, "Outputs after revision")
+OUT = os.path.join(ROOT, "Outputs")
 
 
 def get_ratings_path(cli_path=None):
@@ -149,7 +149,7 @@ def main():
             }
         )
     df = pd.DataFrame(rows)
-    csv_out = os.path.join(OUT, "table_real_dataset.csv")
+    csv_out = os.path.join(OUT, "sim_table_real_dataset.csv")
     df.to_csv(csv_out, index=False)
     print(df.round(4).to_string(index=False))
     print("saved", csv_out)
