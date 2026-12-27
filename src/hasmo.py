@@ -84,8 +84,8 @@ def weight_sensitivity_sweep(users, interactions, sat_weight_grid=np.linspace(0.
     evaluated. Returns a tidy DataFrame with one row per grid point, reporting the mean
     achieved relevance, satisfaction, revenue, and cost of the selected items.
 
-    This directly answers the sensitivity-analysis request reported in the
-    reviewer-response document for this work.
+    The sweep isolates the sensitivity of the selected sets to the
+    satisfaction weight.
     """
     rows = []
     for lam_sat in sat_weight_grid:

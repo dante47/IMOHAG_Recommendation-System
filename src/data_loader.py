@@ -6,8 +6,7 @@ import os
 # `load_dataset()` below resolves the legacy static spreadsheet relative to the
 # repository root instead, and falls back clearly if it is not found. For a fully
 # reproducible, parameterized alternative that does not depend on a static file at
-# all, use `src.data_generation.generate_simulation_instance` (see README, "Revision
-# Update" section, added in response to peer review).
+# all, use `src.data_generation.generate_simulation_instance` (see README).
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_LEGACY_PATH = os.path.join(_REPO_ROOT, "Datasets + Results", "Based_Djanet_Dataset.xlsx")

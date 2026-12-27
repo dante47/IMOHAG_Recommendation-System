@@ -17,7 +17,7 @@ def sentiment_accuracy(user_info_df):
     used to define the ground-truth label, which trivially inflates accuracy
     close to 100% -- the same leakage pattern described in the manuscript's
     satisfaction-metric discussion. Use `simulate_sentiment_pipeline` for the
-    revised, leakage-free simulation described in the response to reviewers.
+    revised, leakage-free simulation pipeline.
     """
     df = user_info_df.copy()
     df['Pred_Sent'] = df['Satisfaction_0_1'].apply(predict_sentiment_from_satisfaction)
