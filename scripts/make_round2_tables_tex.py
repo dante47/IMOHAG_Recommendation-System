@@ -1,4 +1,3 @@
-"""Builds paste-ready LaTeX tables from the CSVs in 'Outputs round 2/' -> tables_round2.tex"""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 O = os.path.join(ROOT, "Outputs round 2")
