@@ -1,4 +1,3 @@
-% ===================== TABLE 6 (replace the existing table) =====================
 \begin{table}[t]
 \centering
 \caption{Performance comparison of recommendation methods (mean $\pm$ std over 30 independent simulation runs, seeds 0--29). RR: Random; RO: Relevance-Only; RD: Revenue-Driven; WS: Static Weighted-Sum (equal weights 0.25, including the cost term); PB: Popularity-Based; CB: Content-Based; TOPSIS-E/-H: TOPSIS on the same four criteria with equal weights / with IMOHAG's weights. Revenue is the mean price of the recommended items (a simulation-internal proxy).}
@@ -20,8 +19,6 @@ IMOHAG & $0.592\pm0.031$ & $0.604\pm0.033$ & $0.776\pm0.018$ & $94.5\pm12.1$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-% ===================== TABLE 7 (replace the existing table; NEW: Revenue column, TOPSIS rows) =====================
 \begin{table*}[t]
 \centering
 \caption{Paired Wilcoxon signed-rank significance and matched-pairs rank-biserial effect size ($r$; positive = IMOHAG higher) of IMOHAG vs.\ each baseline (matched by run, $N=30$). *** $p<0.001$, ** $p<0.01$, * $p<0.05$, n.s.\ = not significant. For revenue, $r=-1.00$ against RD and negative values against TOPSIS mean that the baseline attains higher revenue.}
@@ -42,8 +39,6 @@ IMOHAG vs TOPSIS-H & n.s. $r=0.32$ & n.s. $r=0.28$ & {*}{*} $r=0.61$ & {*}{*}{*}
 \bottomrule
 \end{tabular}
 \end{table*}
-
-% ===================== NEW TABLE: weight configurations =====================
 \begin{table*}[t]
 \centering
 \caption{Performance on the 30 evaluation seeds (0--29) for weight configurations $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ that were chosen independently of those seeds, plus two reference rows. The Precision@5 floor of the tuning criterion is 0.573 on these seeds (95\% of the Relevance-Only value, 0.603). The last block summarises 250 random draws from the weight simplex.}
@@ -67,8 +62,6 @@ Cost-heavy & (0.20, 0.20, 0.10, 0.50) & 0.554 & 0.704 & 54.4 \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-% ===================== NEW TABLE: robustness =====================
 \begin{table*}[t]
 \centering
 \caption{Robustness of the comparison to simulator assumptions (30 seeds per scenario, frozen default weights; one factor varied at a time except the combined closure and site-difficulty row). Left: IMOHAG means. Right: mean paired difference IMOHAG minus Static Weighted-Sum with the Wilcoxon $p$-value in parentheses. ``Highest satisfaction'': IMOHAG has the highest mean satisfaction among Random, RO, RD, WS, PB and both TOPSIS variants (CB was not re-evaluated in the sweep).}
@@ -96,8 +89,6 @@ Size $m=240$, $n=80$ & 0.611 & 0.809 & 94.7 & $+0.0002$ (0.477) & $+9.9$ ($<$0.0
 \bottomrule
 \end{tabular}
 \end{table*}
-
-% ===================== OPTIONAL TABLE: ablation numbers (N = 30) =====================
 \begin{table}[t]
 \centering
 \caption{Ablation (mean over 30 runs, seeds 0--29): each term of Eq.~(6) set to zero in turn, remaining weights renormalised proportionally.}
