@@ -63,7 +63,7 @@ def greedy_topk_selection(interactions: pd.DataFrame, users: pd.DataFrame, score
 
     selected_rows = []
     for user_id, group in interactions.groupby("User_ID"):
-        g = group.sort_values(score_col, ascending=False)
+        g = group.sort_values(score_col, ascending=False, kind="stable")  # deterministic tie order
         b_remaining = budgets[user_id]
         t_remaining = time_budgets[user_id]
         n_selected = 0

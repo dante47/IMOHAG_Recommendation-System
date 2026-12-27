@@ -30,6 +30,7 @@ class Instance:
         self.rev, self.cost = mat("revenue"), mat("cost")
         self.price, self.visit = mat("price"), mat("visit_time")
         self.rel, self.tsat = mat("True_Relevance"), mat("true_satisfaction")
+        self.rprob = mat("true_relevance_prob")
         self.pop = mat("popularity")
         self.budget = users["Budget_USD"].values.astype(float)
         self.tleft = users["Time_Budget_Days"].values.astype(float) * 8.0

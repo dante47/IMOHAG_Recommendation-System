@@ -59,3 +59,25 @@ conda create -n imohag python=3.10
 conda activate imohag
 
 pip install -r requirements.txt
+
+## Reproducing the paper results
+
+Weight sensitivity (Figure 3a), 30 seeds:
+
+    python scripts/run_weight_sensitivity.py
+
+Real-dataset evaluation (Section 6.8, Table 14):
+
+    python scripts/run_real_dataset.py
+
+The real-dataset script downloads `ratings.csv` from the source repository on
+first run. The dataset is published without a licence file, so it is not
+redistributed here. To use a local copy instead:
+
+    REALDATA_CSV=/path/to/ratings.csv python scripts/run_real_dataset.py
+
+## Data availability
+
+Code and synthetic data are in this repository. The real-world ratings come
+from Delic et al. (2018) and are not redistributed here because no licence
+file is published with them; cite the original source.

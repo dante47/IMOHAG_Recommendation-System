@@ -1,0 +1,7 @@
+# downloaded datasets (not redistributed; see scripts/run_real_dataset.py)
+data/
+
+# python cache
+__pycache__/
+*.pyc
+src/__pycache__/
