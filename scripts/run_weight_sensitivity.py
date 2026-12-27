@@ -1,14 +1,3 @@
-"""Reproduce Figure 3(a): 30-seed weight-sensitivity sweep.
-
-For each lambda_sat in {0.0, 0.1, ..., 1.0}, the remaining weight budget is split
-equally across relevance, revenue and cost. Mean true relevance, mean true
-satisfaction and mean revenue of the selected items are averaged over the 30
-evaluation seeds 0 to 29, using the same stable score ordering as Instance.evaluate.
-
-Writes:
-  sim_table_weight_sensitivity_30seeds.csv
-  fig3a_weight_sensitivity.png
-"""
 import os
 import sys
 import numpy as np
@@ -19,16 +8,13 @@ sys.path.insert(0, ROOT)
 from src.data_generation import generate_simulation_instance as gen
 from src.sim_utils import Instance, K
 
-SEEDS = list(range(30))                 # evaluation seeds 0 to 29
 LAMBDAS = np.round(np.linspace(0.0, 1.0, 11), 1)
 OUT = os.path.join(ROOT, "Outputs")
 
 
 def selection_metrics(inst, w):
-    """Mean true relevance probability, satisfaction and revenue of selected items."""
     score = inst.hasmo(w)
     S = np.where(inst.avail, score, -np.inf)
-    order = np.argsort(-S, axis=1, kind="stable")   # deterministic tie-breaking
     rel = sat = rev = 0.0
     cnt = 0
     for u in range(inst.m):
@@ -73,7 +59,6 @@ def main():
     print(df.round(4).to_string(index=False))
     print("saved", csv_path)
 
-    # Figure 3(a): relevance and satisfaction on the left axis, revenue on the right axis
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

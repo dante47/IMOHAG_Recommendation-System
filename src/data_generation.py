@@ -19,8 +19,6 @@ def generate_users(n_users: int, seed: int, pref_budget_rho: float = 0.0) -> pd.
         rr = np.random.default_rng(seed + 7)
         z_b = _st.norm.ppf(_st.rankdata(budget) / (n_users + 1))
         z = pref_budget_rho * z_b + np.sqrt(1.0 - pref_budget_rho ** 2) * rr.standard_normal(n_users)
-        target_rank = np.argsort(np.argsort(z))          # rank of each user's target value
-        prefs = prefs[np.argsort(prefs[:, 1])][target_rank]   # k-th smallest Adventure share -> rank-k user
 
     users = pd.DataFrame({
         "User_ID": [f"U{i+1}" for i in range(n_users)],
@@ -44,8 +42,6 @@ def generate_pois(n_pois: int, seed: int, difficulty_delta: float = 0.0) -> pd.D
     pop_raw = (rng.pareto(a=1.5, size=n_pois) + 1.0)
     popularity = (pop_raw - pop_raw.min()) / (pop_raw.max() - pop_raw.min() + 1e-9)
     if difficulty_delta:
-        # Robustness scenario: site difficulty ~ Beta(2,2) lengthens the effective visit time by a
-        # factor (1 + delta * difficulty). Drawn after all other draws so default streams are unchanged.
         difficulty = rng.beta(2, 2, size=n_pois)
         visit_time = visit_time * (1.0 + difficulty_delta * difficulty)
 
@@ -73,8 +69,6 @@ def build_interaction_table(users: pd.DataFrame, pois: pd.DataFrame, seed: int,
                             est_noise: float = 0.12, opp_cost: float = 8.0,
                             closure_prob: float = 0.0) -> pd.DataFrame:
   
-    rng_eval = np.random.default_rng(seed + 100)   # ground truth stream
-    rng_pred = np.random.default_rng(seed + 900)   # prediction/estimation-error stream
 
     rows = []
     for _, u in users.iterrows():
@@ -86,7 +80,6 @@ def build_interaction_table(users: pd.DataFrame, pois: pd.DataFrame, seed: int,
             sat_noise = rng_eval.normal(0, u["Perception_Noise_Scale"])
             true_satisfaction = float(np.clip(0.6 * true_rel_prob + 0.4 * p["Quality"] + sat_noise, 0, 1))
 
-            # Recommender only ever sees these noisy estimates:
             est_noise_rel = rng_pred.normal(0, est_noise)
             f_rel_hat = float(np.clip(true_rel_prob + est_noise_rel, 0, 1))
             est_noise_sat = rng_pred.normal(0, est_noise)
@@ -106,8 +99,6 @@ def build_interaction_table(users: pd.DataFrame, pois: pd.DataFrame, seed: int,
             })
     df = pd.DataFrame(rows)
     if closure_prob:
-        # Robustness scenario: seasonal closure -- each (tourist, POI) pair is unavailable with
-        # probability closure_prob. Separate RNG; rows are dropped so every method sees the same set.
         rng_closure = np.random.default_rng(seed + 500)
         keep = rng_closure.random(len(df)) >= closure_prob
         df = df.loc[keep].reset_index(drop=True)
@@ -118,8 +109,6 @@ def generate_simulation_instance(n_users: int, n_pois: int, seed: int,
                                  est_noise: float = 0.12, opp_cost: float = 8.0,
                                  closure_prob: float = 0.0, pref_budget_rho: float = 0.0,
                                  difficulty_delta: float = 0.0):
-    """Convenience wrapper returning (users_df, pois_df, interactions_df) for one run/seed.
-    All optional arguments default to the values used in the manuscript (no behavioural change)."""
     users = generate_users(n_users, seed, pref_budget_rho=pref_budget_rho)
     pois = generate_pois(n_pois, seed, difficulty_delta=difficulty_delta)
     interactions = build_interaction_table(users, pois, seed, est_noise=est_noise,

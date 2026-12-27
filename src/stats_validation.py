@@ -14,8 +14,6 @@ def _method_metrics_for_run(users, interactions, method_scores: dict, top_k=5):
     rows = []
     for name, scores in method_scores.items():
         ranked = interactions.assign(Predicted_Score=scores)
-        # Ranking metrics computed over the full candidate list per user (consistent
-        # with the manuscript's original evaluation protocol).
         pr, pr_summary = precision_recall_per_user(
             ranked.rename(columns={"True_Relevance": "True_Relevance"}), Ks=[top_k]
         )

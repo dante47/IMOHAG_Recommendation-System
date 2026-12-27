@@ -24,16 +24,10 @@ def static_weighted_sum_score(interactions: pd.DataFrame) -> pd.Series:
 
 
 def popularity_based_score(interactions: pd.DataFrame) -> pd.Series:
-    """Classical non-personalized baseline: rank purely by item popularity."""
     return interactions["popularity"].copy()
 
 
 def content_based_score(interactions: pd.DataFrame, users: pd.DataFrame) -> pd.Series:
-    """
-    Cosine similarity between the user's (culture, adventure, relax) preference vector
-    and a one-hot category vector for each POI. A personalized baseline that, unlike
-    collaborative filtering, does not require historical interaction density.
-    """
     pref_lookup = users.set_index("User_ID")[["Pref_Culture", "Pref_Adventure", "Pref_Relax"]]
     cat_to_onehot = {
         "Culture": np.array([1, 0, 0]),
@@ -50,12 +44,6 @@ def content_based_score(interactions: pd.DataFrame, users: pd.DataFrame) -> pd.S
 
 
 def topsis_score(interactions: pd.DataFrame, weights=(0.25, 0.25, 0.25, 0.25)) -> pd.Series:
-    """
-    Classical TOPSIS (Technique for Order Preference by Similarity to Ideal Solution)
-    applied per user over the criteria [f_rel_hat, f_sat_hat, revenue, cost] with equal
-    criterion weights. Benefit criteria: relevance, satisfaction, revenue. Cost criterion:
-    cost (to be minimized).
-    """
     scores = np.zeros(len(interactions))
     for user_id, group in interactions.groupby("User_ID"):
         idx = group.index
@@ -63,7 +51,6 @@ def topsis_score(interactions: pd.DataFrame, weights=(0.25, 0.25, 0.25, 0.25)) -
         norm = np.sqrt((M ** 2).sum(axis=0))
         norm[norm == 0] = 1e-9
         M_norm = M / norm
-        w = np.array(weights, dtype=float)   # [rel, sat, rev, cost]
         M_w = M_norm * w
         ideal_best = np.array([M_w[:, 0].max(), M_w[:, 1].max(), M_w[:, 2].max(), M_w[:, 3].min()])
         ideal_worst = np.array([M_w[:, 0].min(), M_w[:, 1].min(), M_w[:, 2].min(), M_w[:, 3].max()])

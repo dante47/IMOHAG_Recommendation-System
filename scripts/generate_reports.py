@@ -1,4 +1,3 @@
-# simple wrapper to call run_all
 import subprocess, sys, os
 p = subprocess.run([sys.executable, 'scripts/run_all.py'])
 if p.returncode != 0:

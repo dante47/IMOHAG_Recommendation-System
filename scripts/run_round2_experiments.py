@@ -1,4 +1,3 @@
-"""Runs the simulation experiments and writes their result tables."""
 import argparse, itertools, os, sys, time
 import numpy as np
 import pandas as pd
@@ -15,7 +14,6 @@ OUT = os.path.join(ROOT, "Outputs")
 os.makedirs(OUT, exist_ok=True)
 EVAL_SEEDS, TUNE_SEEDS = list(range(0, 30)), list(range(1000, 1030))
 W_DEF = np.array([DEFAULT_WEIGHTS[k] for k in ("rel", "sat", "rev", "cost")])
-P5_FLOOR_FRACTION = 0.95            # "Precision@5 within 5% of the relevance-only maximum" (Sec. 5.2.1)
 METRICS = ["Precision@5", "MAP", "nDCG@5", "Mean_Satisfaction", "Mean_Revenue"]
 
 
@@ -30,7 +28,6 @@ def simplex_grid(step):
             yield np.array(list(a) + [n - sum(a)]) * step
 
 
-# ------------------------------------------------------------------ stages
 def stage_validate():
     from src.stats_validation import _method_metrics_for_run
     worst = 0.0

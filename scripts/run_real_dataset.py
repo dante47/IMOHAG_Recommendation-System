@@ -1,36 +1,5 @@
-"""Run the real-dataset evaluation from the ratings data.
 
-The Delic et al. (2018) ratings file is not redistributed here (no licence file
-is published with it). This script downloads it on first run, or uses a local
-copy pointed to by --csv / REALDATA_CSV.
 
-Reproducible seeds (documented):
-  users  : generate_users(282, 42)
-  items  : generate_pois(10, 940830)
-  noise  : numpy default_rng(942), std 0.12 on the satisfaction estimate
-  weights: IMOHAG/TOPSIS (HASMO) = [0.35, 0.35, 0.20, 0.10];
-           Static Weighted-Sum / TOPSIS (equal) = [0.25, 0.25, 0.25, 0.25]
-
-Writes:
-  sim_table_real_dataset.csv
-"""
-
-"""Reproduce the real-dataset evaluation (Section 6.8 and Table 14).
-
-The Delic et al. (2018) ratings file is not redistributed here (no licence file
-is published with it). This script downloads it on first run, or uses a local
-copy pointed to by --csv / REALDATA_CSV.
-
-Reproducible seeds (documented):
-  users  : generate_users(282, 42)
-  items  : generate_pois(10, 940830)
-  noise  : numpy default_rng(942), std 0.12 on the satisfaction estimate
-  weights: IMOHAG/TOPSIS (HASMO) = [0.35, 0.35, 0.20, 0.10];
-           Static Weighted-Sum / TOPSIS (equal) = [0.25, 0.25, 0.25, 0.25]
-
-Writes:
-  sim_table_real_dataset.csv
-"""
 
 import argparse
 import os
@@ -172,7 +141,6 @@ def main():
     print(df.round(4).to_string(index=False))
     print("saved", csv_out)
 
-    # paired per-user tests: IMOHAG vs Static Weighted-Sum
     def peruser(score):
         S = np.where(inst.avail, score, -np.inf)
         order = np.argsort(-S, axis=1, kind="stable")

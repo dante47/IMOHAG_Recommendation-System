@@ -29,6 +29,5 @@ def write_revenue_excel(rev_df, path):
     with pd.ExcelWriter(path) as writer:
         rev_df.to_excel(writer, sheet_name='data', index=False)
 
-# Charts can be added later in Excel; this module focuses on reliable data export.
 if __name__ == '__main__':
     print('Export helpers ready')

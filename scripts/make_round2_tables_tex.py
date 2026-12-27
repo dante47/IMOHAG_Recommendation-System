@@ -1,4 +1,3 @@
-"""Builds paste-ready LaTeX tables from the CSV files in the Outputs folder"""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 O = os.path.join(ROOT, "Outputs")
@@ -11,7 +10,6 @@ ORDER = ["Random", "Relevance-Only", "Revenue-Driven", "Static-Weighted-Sum", "P
          "TOPSIS (equal weights)", "TOPSIS (HASMO weights)", "IMOHAG (HASMO)"]
 out = []
 
-# ---------------- Table 6
 s = r("table6_summary.csv").set_index("Method")
 rows = []
 for m in ORDER:
@@ -34,7 +32,6 @@ Method & Precision@5 & nDCG@5 & Satisfaction & Revenue (USD) \\
 \end{table}
 """)
 
-# ---------------- Table 7
 w = r("table7_wilcoxon.csv").set_index("Comparison")
 def cell(row, m):
     sig = row[f"{m}_sig"]; sig = {"***": r"{*}{*}{*}", "**": r"{*}{*}", "*": r"{*}", "n.s.": "n.s."}[sig]
@@ -60,7 +57,6 @@ Comparison & Precision@5 & MAP & nDCG@5 & Satisfaction & Revenue \\
 \end{table*}
 """)
 
-# ---------------- Table: weight configurations
 c = r("table_weight_configs.csv"); d = r("table_weight_random_draws_summary.csv").set_index("Unnamed: 0")["value"]
 rows = [f"{x.Configuration.replace('1000-1029', '1000--1029')} & ({x.w_rel:.2f}, {x.w_sat:.2f}, {x.w_rev:.2f}, {x.w_cost:.2f}) & {x['Precision@5']:.3f} & {x.Satisfaction:.3f} & {x.Revenue:.1f} \\\\" for _, x in c.iterrows()]
 out.append(r"""% ===================== NEW TABLE: weight configurations =====================
@@ -84,7 +80,6 @@ Configuration & $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ & Precision@5 & Sati
 \end{table*}
 """)
 
-# ---------------- Table: scenarios
 p = r("table_scenarios_paired.csv"); m_ = r("table_scenarios_means.csv")
 im = m_[m_.Method == "IMOHAG (HASMO)"].set_index("Scenario")
 def pv(x): return "$<$0.001" if x < 0.001 else f"{x:.3f}"
@@ -110,7 +105,6 @@ Scenario & P@5 & Sat. & Rev. & $\Delta$Sat (p) & $\Delta$Rev (p) & $\Delta$P@5 (
 \end{table*}
 """)
 
-# ---------------- Table: ablation
 a = r("table_ablation_summary_N30.csv").set_index("Configuration")
 rows = [f"{k} & {a.loc[k,'Mean_Relevance']:.3f} & {a.loc[k,'Mean_Satisfaction']:.3f} & {a.loc[k,'Mean_Revenue']:.1f} & {a.loc[k,'Mean_Cost']:.1f} \\\\"
         for k in ["Full HASMO", "No Relevance term", "No Satisfaction term", "No Revenue term", "No Cost term"]]

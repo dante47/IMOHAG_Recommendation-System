@@ -11,23 +11,15 @@ from src.sentiment import sentiment_accuracy
 import pandas as pd
 import numpy as np
 
-# Output folder
 OUT = os.path.join(os.getcwd(), 'outputs')
 os.makedirs(OUT, exist_ok=True)
 
 def main():
     print('Loading Djanet tourism dataset...')
-    df = load_dataset()  # Loads Based_Djanet_Dataset.xlsx
 
-    # -------------------------------------------------------
-    # Prepare the dataset for different evaluation tasks
-    # -------------------------------------------------------
     recall_df = prepare_dataset_for_recall(df)
     user_info = prepare_userinfo(df)
 
-    # =======================================================
-    # 1. Precision vs Recall
-    # =======================================================
     print("Computing Precision/Recall...")
     per_user_pr, pr_summary = precision_recall_per_user(recall_df)
 
@@ -38,9 +30,6 @@ def main():
 
     print("Precision/Recall exported ->", pr_path)
 
-    # =======================================================
-    # 2. MAP and nDCG (AP_vs_nDCG.xlsx + MAP_vs_DCG_Distribution.xlsx)
-    # =======================================================
     print("Computing MAP and nDCG...")
     per_user_map, map_summary = compute_map_ndcg(recall_df)
 
@@ -52,9 +41,6 @@ def main():
 
     print("MAP/nDCG exported ->", map_path)
 
-    # =======================================================
-    # 3. Satisfaction vs SUS & Mean SUS vs NPS
-    # =======================================================
     print("Computing Satisfaction vs SUS...")
     ux = user_info[['User_ID', 'Satisfaction_0_1', 'SUS', 'NPS']].dropna()\
             .rename(columns={'Satisfaction_0_1': 'Satisfaction'})
@@ -70,9 +56,6 @@ def main():
 
     print("Satisfaction exported ->", sat_path)
 
-    # =======================================================
-    # 4. Sentiment accuracy vs resolution time
-    # =======================================================
     print("Computing Sentiment Accuracy...")
     overall_sent_acc, by_source = sentiment_accuracy(user_info)
 
@@ -86,9 +69,6 @@ def main():
 
     print("Sentiment exported ->", sent_path)
 
-    # =======================================================
-    # 5. Revenue by booking source
-    # =======================================================
     print("Computing Revenue vs Booking Source...")
     rev = user_info.groupby('Booking_Source').agg(
         total_revenue=('Price_USD', 'sum'),

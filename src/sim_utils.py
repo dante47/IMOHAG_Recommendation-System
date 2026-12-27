@@ -1,4 +1,3 @@
-"""Shared helpers for the simulation experiments."""
 
 import numpy as np
 
@@ -8,7 +7,6 @@ _IDCG = np.cumsum(_DISC)
 
 
 class Instance:
-    """One simulated run in matrix form. Unavailable (closed) pairs are masked out."""
 
     def __init__(self, users, interactions, seed):
         self.seed = seed
@@ -20,7 +18,6 @@ class Instance:
         pi = interactions["POI_ID"].map(pid).values
         self.avail = np.zeros((m, n), bool)
         self.avail[ui, pi] = True
-        self._row_order = np.lexsort((pi, ui))          # row order of `interactions` for flat arrays
 
         def mat(col, fill=0.0):
             a = np.full((m, n), fill)
@@ -36,7 +33,6 @@ class Instance:
         self.budget = users["Budget_USD"].values.astype(float)
         self.tleft = users["Time_Budget_Days"].values.astype(float) * 8.0
         self.n_rows = int(self.avail.sum())
-        # global min-max normalisation over the rows that exist (as in hasmo_score)
         self.rev_n = self._mm(self.rev)
         self.cost_n = self._mm(self.cost)
 
@@ -45,19 +41,16 @@ class Instance:
         lo, hi = v.min(), v.max()
         return np.where(self.avail, (a - lo) / (hi - lo) if hi - lo > 1e-9 else 0.0, 0.0)
 
-    # ---------------------------------------------------------------- scores
     def hasmo(self, w):
         w = np.asarray(w, float)
         return w[0] * self.frel + w[1] * self.fsat + w[2] * self.rev_n - w[3] * self.cost_n
 
     def random(self):
         s = np.zeros((self.m, self.n))
-        s[self.avail] = np.random.default_rng(self.seed).random(self.n_rows)   # row order = user-major
         return s
 
     def topsis(self, w):
         w = np.asarray(w, float)
-        X = np.stack([self.frel, self.fsat, self.rev, self.cost], axis=-1)      # (m, n, 4)
         A = self.avail[..., None]
         norm = np.sqrt(np.where(A, X ** 2, 0.0).sum(axis=1, keepdims=True))
         norm[norm == 0] = 1e-9
@@ -81,7 +74,6 @@ class Instance:
             out["TOPSIS (equal weights)"] = self.topsis([.25] * 4)
         return out
 
-    # ---------------------------------------------------------------- metrics
     def evaluate(self, score, need_ndcg=True):
         S = np.where(self.avail, score, -np.inf)
         order = np.argsort(-S, axis=1, kind="stable")
@@ -92,7 +84,6 @@ class Instance:
             tot = (self.rel * self.avail).sum(1).astype(int)
             idcg = np.where(tot > 0, _IDCG[np.clip(tot, 1, K) - 1], np.inf)
             out["nDCG@5"] = float(((R @ _DISC) / idcg).mean())
-        # constrained greedy selection (Algorithm 1), pooled over users
         sat_sum = rev_sum = cnt = 0
         price, visit, tsat, rev, avail = self.price, self.visit, self.tsat, self.rev, self.avail
         for u in range(self.m):
@@ -111,7 +102,6 @@ class Instance:
 
 
 def rank_biserial(a, b):
-    """Matched-pairs rank-biserial r (same convention as Table 7): (R+ - R-) / (R+ + R-)."""
     from scipy import stats
     d = np.asarray(a, float) - np.asarray(b, float)
     d = d[d != 0]
@@ -122,7 +112,6 @@ def rank_biserial(a, b):
 
 
 def paired_report(a, b, n_boot=10000, seed=0):
-    """Paired Wilcoxon (two-sided), mean paired difference with 95% bootstrap CI, rank-biserial r."""
     from scipy import stats
     a, b = np.asarray(a, float), np.asarray(b, float)
     d = a - b

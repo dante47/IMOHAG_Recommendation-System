@@ -16,7 +16,6 @@ def price_elasticity(prices, demands):
     return elasticities
 
 def estimate_optimal_price(prices, demands):
-    # naive: return price that maximizes revenue in the observed series
     revenues = prices * demands
     idx = np.nanargmax(revenues)
     return prices[idx], revenues[idx]
