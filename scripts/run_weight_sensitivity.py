@@ -3,7 +3,7 @@
 For each lambda_sat in {0.0, 0.1, ..., 1.0}, the remaining weight budget is split
 equally across relevance, revenue and cost. Mean true relevance, mean true
 satisfaction and mean revenue of the selected items are averaged over the 30
-evaluation seeds (0-29), using the same stable score ordering as Instance.evaluate.
+evaluation seeds 0 to 29, using the same stable score ordering as Instance.evaluate.
 
 Writes:
   Outputs/sim_table_weight_sensitivity_30seeds.csv
@@ -19,7 +19,7 @@ sys.path.insert(0, ROOT)
 from src.data_generation import generate_simulation_instance as gen
 from src.sim_utils import Instance, K
 
-SEEDS = list(range(30))                 # evaluation seeds (0-29)
+SEEDS = list(range(30))                 # evaluation seeds 0 to 29
 LAMBDAS = np.round(np.linspace(0.0, 1.0, 11), 1)
 OUT = os.path.join(ROOT, "Outputs")
 
