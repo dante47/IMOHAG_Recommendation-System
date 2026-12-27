@@ -17,7 +17,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from src.data_generation import generate_simulation_instance as gen
-from src.round2_utils import Instance, K
+from src.sim_utils import Instance, K
 
 SEEDS = list(range(30))                 # evaluation seeds (0-29)
 LAMBDAS = np.round(np.linspace(0.0, 1.0, 11), 1)

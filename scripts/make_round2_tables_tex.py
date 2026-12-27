@@ -1,6 +1,7 @@
+"""Builds paste-ready LaTeX tables from the CSVs in 'Outputs/' -> tables_paste_ready.tex"""
 import os, numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-O = os.path.join(ROOT, "Outputs round 2")
+O = os.path.join(ROOT, "Outputs")
 r = lambda f: pd.read_csv(os.path.join(O, f))
 
 ABBR = {"Random": "RR", "Relevance-Only": "RO", "Revenue-Driven": "RD", "Static-Weighted-Sum": "WS",
@@ -11,7 +12,7 @@ ORDER = ["Random", "Relevance-Only", "Revenue-Driven", "Static-Weighted-Sum", "P
 out = []
 
 # ---------------- Table 6
-s = r("table6_summary_round2.csv").set_index("Method")
+s = r("table6_summary.csv").set_index("Method")
 rows = []
 for m in ORDER:
     x = s.loc[m]
@@ -34,7 +35,7 @@ Method & Precision@5 & nDCG@5 & Satisfaction & Revenue (USD) \\
 """)
 
 # ---------------- Table 7
-w = r("table7_wilcoxon_round2.csv").set_index("Comparison")
+w = r("table7_wilcoxon.csv").set_index("Comparison")
 def cell(row, m):
     sig = row[f"{m}_sig"]; sig = {"***": r"{*}{*}{*}", "**": r"{*}{*}", "*": r"{*}", "n.s.": "n.s."}[sig]
     rv = row[f"{m}_r"]; rv = f"{rv:.3f}" if abs(abs(rv) - 1) > 1e-9 and abs(rv) > 0.99 else f"{rv:.2f}"
@@ -62,7 +63,7 @@ Comparison & Precision@5 & MAP & nDCG@5 & Satisfaction & Revenue \\
 # ---------------- Table: weight configurations
 c = r("table_weight_configs.csv"); d = r("table_weight_random_draws_summary.csv").set_index("Unnamed: 0")["value"]
 rows = [f"{x.Configuration.replace('1000-1029', '1000--1029')} & ({x.w_rel:.2f}, {x.w_sat:.2f}, {x.w_rev:.2f}, {x.w_cost:.2f}) & {x['Precision@5']:.3f} & {x.Satisfaction:.3f} & {x.Revenue:.1f} \\\\" for _, x in c.iterrows()]
-out.append(r"""% ===================== NEW TABLE: weight configurations (round 2, point 4) =====================
+out.append(r"""% ===================== NEW TABLE: weight configurations =====================
 \begin{table*}[t]
 \centering
 \caption{Performance on the 30 evaluation seeds (0--29) for weight configurations $(\lambda_1,\lambda_2,\lambda_3,\lambda_4)$ that were chosen independently of those seeds, plus two reference rows. The Precision@5 floor of the tuning criterion is 0.573 on these seeds (95\% of the Relevance-Only value, 0.603). The last block summarises 250 random draws from the weight simplex.}
@@ -93,7 +94,7 @@ for _, x in p.iterrows():
     rows.append(f"{sc} & {im.loc[x.Scenario,'Precision@5']:.3f} & {im.loc[x.Scenario,'Mean_Satisfaction']:.3f} & {im.loc[x.Scenario,'Mean_Revenue']:.1f} "
                 f"& ${x.vsWS_Sat_diff:+.4f}$ ({pv(x.vsWS_Sat_p)}) & ${x.vsWS_Rev_diff:+.1f}$ ({pv(x.vsWS_Rev_p)}) & ${x.vsWS_P5_diff:+.4f}$ ({pv(x.vsWS_P5_p)}) "
                 f"& {'yes' if x.IMOHAG_highest_satisfaction else 'no'} \\\\")
-out.append(r"""% ===================== NEW TABLE: robustness (round 2, point 3) =====================
+out.append(r"""% ===================== NEW TABLE: robustness =====================
 \begin{table*}[t]
 \centering
 \caption{Robustness of the comparison to simulator assumptions (30 seeds per scenario, frozen default weights; one factor varied at a time except the combined closure and site-difficulty row). Left: IMOHAG means. Right: mean paired difference IMOHAG minus Static Weighted-Sum with the Wilcoxon $p$-value in parentheses. ``Highest satisfaction'': IMOHAG has the highest mean satisfaction among Random, RO, RD, WS, PB and both TOPSIS variants (CB was not re-evaluated in the sweep).}
@@ -128,5 +129,5 @@ Configuration & Relevance & Satisfaction & Revenue & Cost \\
 \end{tabular}
 \end{table}
 """)
-open(os.path.join(O, "tables_round2.tex"), "w").write("\n".join(out))
-print("written tables_round2.tex", sum(len(x) for x in out), "chars")
+open(os.path.join(O, "tables_paste_ready.tex"), "w").write("\n".join(out))
+print("written tables_paste_ready.tex", sum(len(x) for x in out), "chars")

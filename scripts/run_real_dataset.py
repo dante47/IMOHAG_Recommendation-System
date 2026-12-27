@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from src.data_generation import generate_users, generate_pois
-from src.round2_utils import Instance, paired_report
+from src.sim_utils import Instance, paired_report
 
 RATINGS_URL = (
     "https://raw.githubusercontent.com/amradelic/Group-decision-making-dataset/"

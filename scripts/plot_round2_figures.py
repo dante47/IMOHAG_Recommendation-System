@@ -1,10 +1,10 @@
-"""Regenerates Figure 7 (ablation study) with N = 30 runs from Outputs round 2/table_ablation_summary_N30.csv."""
+"""Regenerates Figure 7 (ablation study) with N = 30 runs from Outputs/table_ablation_summary_N30.csv."""
 import os, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "Outputs round 2")
+OUT = os.path.join(ROOT, "Outputs")
 df = pd.read_csv(os.path.join(OUT, "table_ablation_summary_N30.csv"))
 fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
 for ax, col in zip(axes, ["Mean_Relevance", "Mean_Satisfaction", "Mean_Revenue"]):

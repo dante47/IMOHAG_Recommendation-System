@@ -1,3 +1,4 @@
+"""Runs the simulation experiments and writes their result tables."""
 import argparse, itertools, os, sys, time
 import numpy as np
 import pandas as pd
@@ -8,9 +9,9 @@ from src.data_generation import generate_simulation_instance as gen
 from src.baselines import all_methods
 from src.hasmo import DEFAULT_WEIGHTS
 from src.stats_validation import (run_multi_seed_evaluation, summarize_with_ci, ablation_study)
-from src.round2_utils import Instance, paired_report, stars
+from src.sim_utils import Instance, paired_report, stars
 
-OUT = os.path.join(ROOT, "Outputs round 2")
+OUT = os.path.join(ROOT, "Outputs")
 os.makedirs(OUT, exist_ok=True)
 EVAL_SEEDS, TUNE_SEEDS = list(range(0, 30)), list(range(1000, 1030))
 W_DEF = np.array([DEFAULT_WEIGHTS[k] for k in ("rel", "sat", "rev", "cost")])
@@ -72,9 +73,9 @@ def stage_tune(which):
 def stage_main():
     t = time.time()
     df = run_multi_seed_evaluation(n_runs=30, include_topsis=True)
-    df.to_csv(path("table_all_runs_raw_round2.csv"), index=False)
+    df.to_csv(path("table_all_runs_raw.csv"), index=False)
     s = summarize_with_ci(df, METRICS)
-    s.to_csv(path("table6_summary_round2.csv"), index=False)
+    s.to_csv(path("table6_summary.csv"), index=False)
     ref = "IMOHAG (HASMO)"
     rows = []
     for other in [m for m in df.Method.unique() if m != ref]:
@@ -86,7 +87,7 @@ def stage_main():
             row.update({f"{m}_p": r["p"], f"{m}_sig": stars(r["p"]), f"{m}_r": r["r"],
                         f"{m}_mean_diff": r["mean_diff"], f"{m}_ci_lo": r["ci_lo"], f"{m}_ci_hi": r["ci_hi"]})
         rows.append(row)
-    pd.DataFrame(rows).to_csv(path("table7_wilcoxon_round2.csv"), index=False)
+    pd.DataFrame(rows).to_csv(path("table7_wilcoxon.csv"), index=False)
     print(s[["Method"] + [f"{m}_mean" for m in METRICS]].round(4).to_string(index=False))
     print(f"({time.time()-t:.0f}s)")
 
